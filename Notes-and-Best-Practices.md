@@ -24,4 +24,4 @@
 - **Use resistors** when connecting LEDs.
 - **Double-check wiring** before powering on.
 
-📜 **[Check Licensing & Contributions →](Licensing)**
+📜 **[Check Licensing & Contributions →](Licensing-and-Contributions)**
