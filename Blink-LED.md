@@ -2,7 +2,7 @@
 
 Toggles an LED on and off at 1-second intervals, demonstrating a simple digital output.
 
-![Blink an LED](https://github.com/user-attachments/assets/3081c151-39a7-4ece-959b-c5b6539313c8)
+![Blink an LED](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/415965245-3081c151-39a7-4ece-959b-c5b6539313c8.png)
 
 ## 📜 Code:
 ```python
