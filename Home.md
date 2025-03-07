@@ -2,7 +2,7 @@
 
 Welcome to the official **OBO-Play SDK** documentation!
 
-![OBO Play Logo](https://github.com/user-attachments/assets/b8f67c37-569a-48df-81a6-ba8012133346)
+![OBO Play Logo](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/OBO%20Play%20PitchDeck.png)
 
 ## 📢 What is OBO-Play SDK?
 The **OBO-Play SDK** is a simple MicroPython toolkit for ESP32, enabling:
