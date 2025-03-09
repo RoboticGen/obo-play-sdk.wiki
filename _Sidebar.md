@@ -6,11 +6,14 @@
 🛠️ Troubleshooting [👉](Troubleshooting)  
 
 📖 **Example Codes**  
-  - Blink an LED [👉](Blink-LED)  
-  - Knight Rider [👉](Knight-Rider)  
-  - Push Button [👉](Push-Button)  
-  - Potentiometer [👉](Potentiometer)  
-  - LED Fade (PWM) [👉](LED-Fade-PWM)  
+- Blink an LED [👉](Blink-LED)  
+- Knight Rider [👉](Knight-Rider)  
+- Push Button [👉](Push-Button)  
+- Potentiometer [👉](Potentiometer)  
+- LED Fade (PWM) [👉](LED-Fade-PWM)  
+
+🔨 **Projects**  
+-  Alarm System [👉](Alarm-System)  
 
 📝 Notes & Best Practices [👉](Notes-and-Best-Practices)  
-📜 Licensing & Contributions [👉](Licensing-and-Contributions)  
+📜 Licensing & Contributions [👉](Licensing-and-Contributions)
