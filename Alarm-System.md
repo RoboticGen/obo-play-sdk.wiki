@@ -1,7 +1,7 @@
 # ESP32 Alarm System
 
 ## Overview
-The ESP32 Alarm System is a real-time clock-based alarm that allows users to set an alarm using push buttons for hours, minutes, and seconds. The system connects to WiFi and synchronizes time using NTP servers. When the alarm time matches the real-time clock, a buzzer will sound.
+The Alarm System is a real-time clock-based alarm that allows users to set an alarm using push buttons for hours, minutes, and seconds. The system connects to WiFi and synchronizes time using NTP servers. When the alarm time matches the real-time clock, a buzzer will sound.
 
 ## Features
 - **WiFi-enabled NTP synchronization** for accurate timekeeping.
@@ -155,4 +155,4 @@ while True:
 - Implement **custom alarm sounds** using PWM for better notifications.
 - Add an **alarm disable button** for user convenience.
 
-🚀 Now your **ESP32 Alarm System** is fully functional! Let me know if you need any updates. 😊
+🚀 Now your **ESP32 Alarm System** is fully functional! Let us know if you need any updates. 😊
