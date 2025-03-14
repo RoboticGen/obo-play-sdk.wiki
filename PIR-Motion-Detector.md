@@ -23,7 +23,9 @@ When motion is detected, it increments a counter, displays the count on an OLED,
 - **OLED Display** (SSD1306, I2C):
   - SDA → GPIO 21
   - SCL → GPIO 22
+
 ![PIR Motion Detector](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/OBO%20PLAY%20SDK%20Examples%20(1).jpg)
+
 ## Code
 
 ```python
