@@ -1,7 +1,6 @@
 
 ---
 
-```md
 # SSD1306-Library
 
 This page provides the `ssd1306.py` library for SSD1306 OLED displays.
