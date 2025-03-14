@@ -247,7 +247,7 @@ See the top of the `ssd1306.py` file for details.
 
 ---
 
-> **Note**: For the latest official code, documentation, and any updates, please visit the [[MicroPython GitHub repository](https://github.com/micropython/micropython)](https://github.com/micropython/micropython).  
+> **Note**: For the latest official code, documentation, and any updates, please visit the [MicroPython GitHub repository](https://github.com/micropython/micropython).  
 > We provide this library “as is” for convenience within the **OBO-Play SDK**.  
 
 
