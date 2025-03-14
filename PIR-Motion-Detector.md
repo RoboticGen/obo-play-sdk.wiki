@@ -9,8 +9,7 @@ This example demonstrates a simple PIR (Passive Infrared) motion detection setup
 When motion is detected, it increments a counter, displays the count on an OLED, and momentarily activates a buzzer and LED.
 
 ## Hardware Setup
-
-- **ESP32** Development Board  
+  
 - **PIR Sensor**:
   - VCC → 5V or 3.3V (depending on sensor requirements)
   - GND → GND
@@ -24,7 +23,7 @@ When motion is detected, it increments a counter, displays the count on an OLED,
 - **OLED Display** (SSD1306, I2C):
   - SDA → GPIO 21
   - SCL → GPIO 22
-https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/OBO%20PLAY%20SDK%20Examples%20(1).jpg
+![PIR Motion Detector](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/OBO%20PLAY%20SDK%20Examples%20(1).jpg)
 ## Code
 
 ```python
