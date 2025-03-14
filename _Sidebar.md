@@ -12,8 +12,13 @@
 - Potentiometer [👉](Potentiometer)  
 - LED Fade (PWM) [👉](LED-Fade-PWM)  
 
+📚 **Library**  
+- SSD1306 Library [👉](SSD1306-Library)
+
 🔨 **Projects**  
--  Alarm System [👉](Alarm-System)  
+- Alarm System [👉](Alarm-System)  
+- PIR Motion Detector [👉](PIR-Motion-Detector)
+
 
 📝 Notes & Best Practices [👉](Notes-and-Best-Practices)  
-📜 Licensing & Contributions [👉](Licensing-and-Contributions)
+📜 Licensing & Contributions [👉](Licensing-and-Contributions)  
