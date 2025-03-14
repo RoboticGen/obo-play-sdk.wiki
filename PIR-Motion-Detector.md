@@ -1,4 +1,8 @@
 
+
+---
+
+
 # PIR Motion Detection with OLED and Buzzer
 
 This example demonstrates a simple PIR (Passive Infrared) motion detection setup with an ESP32.  
@@ -11,6 +15,10 @@ When motion is detected, it increments a counter, displays the count on an OLED,
   - VCC → 5V or 3.3V (depending on sensor requirements)
   - GND → GND
   - OUT → GPIO 27 (as configured in code)  
+  - **Adjusting PIR**: Most PIR modules have two small potentiometers (tiny “screws”) to configure:
+    - **Sensitivity** (how easily motion is detected)  
+    - **Time** (how long the output stays high after detection)  
+  - Turn these screws slowly and test to find your preferred setting.
 - **LED** (with a current-limiting resistor, e.g. 220 Ω) → GPIO 13  
 - **Buzzer** → GPIO 14  
 - **OLED Display** (SSD1306, I2C):
@@ -69,21 +77,22 @@ while True:
 
 1. **PIR Sensor**:
    - Outputs HIGH (`1`) when motion is detected and LOW (`0`) otherwise.  
+   - Adjust the PIR sensor’s sensitivity and trigger duration using the small screws if you’re getting false positives or need a longer detection period.
 2. **Motion Detection**:
-   - We detect the transition (edge) from `0` to `1` to register a single event.
+   - The code checks for a rising edge from `0` to `1` to register a single event.
 3. **OLED Display**:
-   - The `update_oled()` function clears the screen and draws the updated count each time motion is detected.
+   - The `update_oled()` function clears the screen and draws the updated motion count each time motion is detected.
 4. **LED & Buzzer**:
-   - Both are activated briefly (0.5 seconds) to provide an audio-visual alert for each motion event.
+   - Both activate briefly (0.5 seconds) as an audio-visual alert for each motion event.
 5. **Loop**:
-   - Continuously checks the PIR sensor state and updates the display and buzzer/LED as needed.
+   - Continuously polls the PIR sensor, updates the OLED, and triggers the buzzer/LED as needed.
 
 ## Troubleshooting
 
-- **Constant HIGH output**: Make sure your PIR sensor isn’t in direct heat or sunlight, which might trigger false positives.  
-- **OLED not displaying**: Verify SDA, SCL connections (and your SSD1306’s I2C address if necessary).  
-- **No motion detected**: Check the PIR’s power requirements and ensure you give it time to stabilize after powering on.
+- **Constant HIGH output**: Ensure the PIR sensor is not directly exposed to heat or strong IR sources (e.g., sunlight). You can also lower the sensitivity using the adjustment screw.  
+- **OLED not displaying**: Verify **SDA** and **SCL** wiring and confirm the **I2C address** of your SSD1306.  
+- **No motion detected**: Check the PIR’s power requirements and allow time (often 30–60 seconds) for the PIR sensor to stabilize after powering up. Adjust the sensitivity if detection is unreliable.
 
 ---
 
-That’s it! With this setup, your ESP32 will detect motion, sound a buzzer, flash an LED, and show a running count on the OLED display.
+That’s it! With this setup, your ESP32 detects motion, sounds a buzzer, flashes an LED, and updates the OLED display with a running motion count. Adjust the **screws** on the PIR sensor for precise tuning of sensitivity and trigger duration. Enjoy experimenting!
