@@ -156,7 +156,7 @@ while True:
 4. **LED Feedback**:
    - The LED brightness is inversely proportional to the measured distance.
    - Closer objects make the LED brighter, providing visual feedback.
-   - The PWM duty cycle is mapped from the distance (0-100cm → 1023-0).
+   - The PWM duty cycle is mapped from the distance (0-400cm → 1023-0).
 
 ## Troubleshooting
 
