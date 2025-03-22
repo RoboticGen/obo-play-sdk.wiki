@@ -32,8 +32,30 @@ import time
 import ssd1306
 
 # Initialize I2C and OLED display
-i2c = I2C(0, scl=Pin(22), sda=Pin(21))
-oled = ssd1306.SSD1306_I2C(128, 64, i2c)
+i2c = I2C(0, scl=Pin(22), sda=Pin(21), freq=400000)  # Added explicit frequency
+# Add a small delay to allow I2C device to initialize
+time.sleep(0.1)
+
+# Try with explicit address - common values are 0x3C or 0x3D
+try:
+    devices = i2c.scan()
+    if devices:
+        oled_addr = devices[0]
+        print(f"Found I2C device at address: 0x{oled_addr:02x}")
+    else:
+        oled_addr = 0x3C  # Default address
+        print("No I2C devices found, using default address")
+    
+    oled = ssd1306.SSD1306_I2C(128, 64, i2c, addr=oled_addr)
+    print("OLED initialized successfully")
+except Exception as e:
+    print(f"OLED initialization error: {e}")
+    # Create a dummy OLED object in case of failure
+    class DummyOLED:
+        def fill(self, *args): pass
+        def text(self, *args): pass
+        def show(self): pass
+    oled = DummyOLED()
 
 # Initialize ultrasonic sensor pins
 trigger = Pin(25, Pin.OUT)
@@ -54,51 +76,66 @@ def measure_distance():
     trigger.value(0)
     
     # Measure the time for echo
-    duration = time_pulse_us(echo, 1, 30000)  # 30ms timeout (approx 5m)
-    
-    # Calculate distance in cm (speed of sound = 343m/s)
-    if duration > 0:
-        distance = (duration * 0.0343) / 2
-        return distance
-    else:
+    try:
+        duration = time_pulse_us(echo, 1, 30000)  # 30ms timeout (approx 5m)
+        
+        # Calculate distance in cm (speed of sound = 343m/s)
+        if duration > 0:
+            distance = (duration * 0.0343) / 2
+            return distance
+        else:
+            return None
+    except Exception as e:
+        print(f"Error measuring distance: {e}")
         return None
 
 # Function to update OLED display
 def update_display(distance):
-    oled.fill(0)  # Clear the display
-    oled.text("Distance Sensor", 0, 0)
-    oled.text("----------------", 0, 10)
-    
-    if distance is not None:
-        # Format distance to 1 decimal place
-        distance_str = "{:.1f}".format(distance)
-        oled.text("Distance:", 0, 30)
-        oled.text(distance_str + " cm", 30, 45)
-    else:
-        oled.text("Out of range", 0, 30)
+    try:
+        oled.fill(0)  # Clear the display
+        oled.text("Distance Sensor", 0, 0)
+        oled.text("----------------", 0, 10)
         
-    oled.show()
+        if distance is not None:
+            # Format distance to 1 decimal place
+            distance_str = "{:.1f}".format(distance)
+            oled.text("Distance:", 0, 30)
+            oled.text(distance_str + " cm", 30, 45)
+            # Also print to console for debugging
+            print(f"Distance: {distance_str} cm")
+        else:
+            oled.text("Out of range", 0, 30)
+            print("Distance: Out of range")
+            
+        oled.show()
+    except Exception as e:
+        print(f"Display update error: {e}")
 
 # Main loop
+print("Starting ultrasonic sensor loop")
 while True:
-    # Measure distance
-    distance = measure_distance()
-    
-    # Update display
-    update_display(distance)
-    
-    # Adjust LED brightness based on distance
-    if distance is not None and distance <= 100:
-        # Map distance (0-100cm) to PWM duty cycle (1023-0)
-        # Closer objects = brighter LED
-        brightness = max(0, 1023 - int(distance * 10.23))
-        led_pwm.duty(brightness)
-    else:
-        # Turn off LED if distance is too large or invalid
-        led_pwm.duty(0)
-    
-    # Small delay before next measurement
-    time.sleep(0.1)
+    try:
+        # Measure distance
+        distance = measure_distance()
+        
+        # Update display
+        update_display(distance)
+        
+        # Adjust LED brightness based on distance
+        if distance is not None and distance <= 400:
+            # Map distance (0-400cm) to PWM duty cycle (1023-0)
+            # Closer objects = brighter LED
+            brightness = max(0, 1023 - int(distance * 10.23/4))
+            led_pwm.duty(brightness)
+        else:
+            # Turn off LED if distance is too large or invalid
+            led_pwm.duty(0)
+        
+        # Small delay before next measurement
+        time.sleep(0.1)
+    except Exception as e:
+        print(f"Loop error: {e}")
+        time.sleep(1)  # Longer delay on error
 ```
 
 ## How It Works
