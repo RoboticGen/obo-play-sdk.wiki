@@ -18,7 +18,7 @@
 🔨 **Projects**  
 - Alarm System [👉](Alarm-System)  
 - PIR Motion Detector [👉](PIR-Motion-Detector)
-
+-Ultrasonic Distance Sensor [👉](Ultrasonic-Distance-Sensor)
 
 📝 Notes & Best Practices [👉](Notes-and-Best-Practices)  
 📜 Licensing & Contributions [👉](Licensing-and-Contributions)  
