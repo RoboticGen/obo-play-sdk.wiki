@@ -1,34 +1,33 @@
-Ultrasonic Distance Measurement with OLED Display
+# Ultrasonic Distance Measurement with OLED Display
+
 This example demonstrates how to use an HC-SR04 ultrasonic sensor with an ESP32 to measure distances. The distance readings are displayed on an OLED screen and an LED brightness changes based on how close an object is to the sensor.
-Hardware Setup
 
-HC-SR04 Ultrasonic Sensor:
+## Hardware Setup
 
-VCC → 5V
-GND → GND
-TRIG → GPIO 25
-ECHO → GPIO 26 (Note: The ECHO pin outputs 5V, so a voltage divider is recommended)
+- **HC-SR04 Ultrasonic Sensor**:
+  - VCC → 5V
+  - GND → GND
+  - TRIG → GPIO 25
+  - ECHO → GPIO 26 (Note: The ECHO pin outputs 5V, so a voltage divider is recommended)
+  
+- **Voltage Divider for ECHO pin** (recommended):
+  - Connect a 1kΩ and 2kΩ resistor in series between ECHO and GND
+  - Connect the ESP32 GPIO 26 to the point between the two resistors
 
+- **LED** (with a 220Ω current-limiting resistor) → GPIO 13 (PWM enabled)
 
-Voltage Divider for ECHO pin (recommended):
+- **OLED Display** (SSD1306, I2C):
+  - SDA → GPIO 21
+  - SCL → GPIO 22
+  - VCC → 3.3V
+  - GND → GND
 
-Connect a 1kΩ and 2kΩ resistor in series between ECHO and GND
-Connect the ESP32 GPIO 26 to the point between the two resistors
+![Show Image]()
 
+## Code
 
-LED (with a 220Ω current-limiting resistor) → GPIO 13 (PWM enabled)
-OLED Display (SSD1306, I2C):
-
-SDA → GPIO 21
-SCL → GPIO 22
-VCC → 3.3V
-GND → GND
-
-
-
-Show Image
-Code
-pythonCopyfrom machine import Pin, I2C, PWM, time_pulse_us
+```python
+from machine import Pin, I2C, PWM, time_pulse_us
 import time
 import ssd1306
 
@@ -100,42 +99,38 @@ while True:
     
     # Small delay before next measurement
     time.sleep(0.1)
-How It Works
+```
 
-Ultrasonic Sensor:
+## How It Works
 
-The HC-SR04 works by sending an ultrasonic pulse and measuring how long it takes for the echo to return.
-The trigger pin initiates the measurement with a 10µs pulse.
-The echo pin goes HIGH for a duration proportional to the distance.
+1. **Ultrasonic Sensor**:
+   - The HC-SR04 works by sending an ultrasonic pulse and measuring how long it takes for the echo to return.
+   - The trigger pin initiates the measurement with a 10µs pulse.
+   - The echo pin goes HIGH for a duration proportional to the distance.
 
+2. **Distance Calculation**:
+   - The `time_pulse_us()` function measures the duration the echo pin stays HIGH.
+   - The distance is calculated using the speed of sound (343 m/s), accounting for the round trip (divide by 2).
 
-Distance Calculation:
+3. **OLED Display**:
+   - The distance is displayed on the OLED screen with one decimal place of precision.
+   - If the measurement is out of range or invalid, "Out of range" is displayed.
 
-The time_pulse_us() function measures the duration the echo pin stays HIGH.
-The distance is calculated using the speed of sound (343 m/s), accounting for the round trip (divide by 2).
+4. **LED Feedback**:
+   - The LED brightness is inversely proportional to the measured distance.
+   - Closer objects make the LED brighter, providing visual feedback.
+   - The PWM duty cycle is mapped from the distance (0-100cm → 1023-0).
 
+## Troubleshooting
 
-OLED Display:
+- **Inaccurate Readings**: Ultrasonic sensors work best with flat surfaces perpendicular to the sensor. Irregular shapes or soft materials might absorb sound waves or cause deflection.
 
-The distance is displayed on the OLED screen with one decimal place of precision.
-If the measurement is out of range or invalid, "Out of range" is displayed.
+- **Voltage Divider**: The ECHO pin outputs 5V signals which exceed the ESP32's 3.3V input limit. A voltage divider (1kΩ and 2kΩ resistors) protects your ESP32.
 
+- **Range Issues**: HC-SR04 typically works best between 2cm and 400cm. Readings outside this range may be unreliable.
 
-LED Feedback:
+- **OLED Not Displaying**: Verify the I2C connections (SDA and SCL) and make sure the display's address matches your code.
 
-The LED brightness is inversely proportional to the measured distance.
-Closer objects make the LED brighter, providing visual feedback.
-The PWM duty cycle is mapped from the distance (0-100cm → 1023-0).
-
-
-
-Troubleshooting
-
-Inaccurate Readings: Ultrasonic sensors work best with flat surfaces perpendicular to the sensor. Irregular shapes or soft materials might absorb sound waves or cause deflection.
-Voltage Divider: The ECHO pin outputs 5V signals which exceed the ESP32's 3.3V input limit. A voltage divider (1kΩ and 2kΩ resistors) protects your ESP32.
-Range Issues: HC-SR04 typically works best between 2cm and 400cm. Readings outside this range may be unreliable.
-OLED Not Displaying: Verify the I2C connections (SDA and SCL) and make sure the display's address matches your code.
-Noise in Readings: Add a small capacitor (0.1µF) between VCC and GND of the ultrasonic sensor to reduce power supply noise.
-
+- **Noise in Readings**: Add a small capacitor (0.1µF) between VCC and GND of the ultrasonic sensor to reduce power supply noise.
 
 This project demonstrates distance sensing using ultrasonics with your ESP32. The distance is conveniently displayed on an OLED screen, and the LED brightness provides an intuitive indication of proximity. Try placing different objects at various distances to see how the sensor responds!
