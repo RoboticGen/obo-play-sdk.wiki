@@ -5,7 +5,7 @@
 
 Reads an analog value from a potentiometer using an ADC pin, then prints the raw reading and approximate voltage.
 
-![Potentiometer](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/415965422-2824e2a5-90a2-4907-95b2-461286d202ef.png)
+![Potentiometer](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/4_pir.jpg)
 
 ## 📜 Code:
 ```python
