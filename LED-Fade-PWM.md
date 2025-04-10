@@ -6,7 +6,7 @@
 
 Uses PWM to fade an LED in and out by varying the duty cycle on a GPIO pin.
 
-![LED Fade](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/415965532-6718ed99-dedf-451a-8033-04fd1cc13f75.png)
+![LED Fade](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/4_fade.jpg)
 
 ## 📜 Code:
 ```python
