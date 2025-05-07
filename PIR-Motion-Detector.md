@@ -5,6 +5,9 @@
 
 # PIR Motion Detection with OLED and Buzzer
 
+
+![PIR Motion Detector](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/pir.png)
+
 This example demonstrates a simple PIR (Passive Infrared) motion detection setup with an ESP32.  
 When motion is detected, it increments a counter, displays the count on an OLED, and momentarily activates a buzzer and LED.
 
@@ -24,7 +27,6 @@ When motion is detected, it increments a counter, displays the count on an OLED,
   - SDA → GPIO 21
   - SCL → GPIO 22
 
-![PIR Motion Detector](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/pir_prj.jpg)
 
 ## Code
 
