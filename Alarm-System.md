@@ -1,6 +1,6 @@
 # Alarm System
 
-![Alarm System](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/alram.jpg)
+![Alarm System](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/alram.png)
 
 ## Overview
 The Alarm System is a real-time clock-based alarm that allows users to set an alarm using push buttons for hours, minutes, and seconds. The system connects to WiFi and synchronizes time using NTP servers. When the alarm time matches the real-time clock, a buzzer will sound.
