@@ -3,7 +3,7 @@
 
 Reads a push button using an internal pull-up resistor.
 
-![Push Button](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/3_push.jpg)
+![Push Button](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/switch.png)
 
 ## 📜 Code:
 ```python
