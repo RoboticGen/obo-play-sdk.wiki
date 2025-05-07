@@ -1,5 +1,7 @@
 # Ultrasonic Distance Measurement with OLED Display
 
+![Ultrasonic Distance Measurement](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/ultra.png)
+
 This example demonstrates how to use an HC-SR04 ultrasonic sensor with an ESP32 to measure distances. The distance readings are displayed on an OLED screen and an LED brightness changes based on how close an object is to the sensor.
 
 ## Hardware Setup
