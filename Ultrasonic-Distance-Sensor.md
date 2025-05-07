@@ -22,7 +22,6 @@ This example demonstrates how to use an HC-SR04 ultrasonic sensor with an ESP32 
   - VCC → 3.3V
   - GND → GND
 
-![PIR Motion Detector](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/OBO%20PLAY%20SDK%20Examples.png)
 
 
 ## Code
