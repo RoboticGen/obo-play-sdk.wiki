@@ -5,7 +5,7 @@
 
 Lights a series of LEDs in a chase sequence, forward and backward—like the Knight Rider effect.
 
-![Knight Rider](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/2_night.jpg)
+![Knight Rider](https://github.com/RoboticGen/obo-play-sdk/blob/main/IMG/night.png)
 
 ## 📜 Code:
 ```python
