@@ -37,6 +37,7 @@ To enable **OLED display** functionality in your projects, you’ll need the **s
 Looking for more advanced applications?
 - [Alarm System](Alarm-System)  
 - [PIR Motion Detector](PIR-Motion-Detector)
+- [Ultrasonic Distance Sensor](Ultrasonic-Distance-Sensor)
 
 ## Need Help?
 If you get stuck or have questions, visit our [Troubleshooting page](Troubleshooting) for common solutions.
